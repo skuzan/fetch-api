@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Ticaret Ürün Yönetimi - Fetch API Ödevi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 E-Ticaret Ürün Yönetimi - Fetch API Ödevi</h1>
+        
+        <!-- API Bilgilendirme -->
+        <div class="info-box">
+            <strong>📚 Öğrenme Notu:</strong> 
+            Bu uygulama FakeStore API'sini kullanır. Gerçek e-ticaret verilerini fetch ederek 
+            CRUD işlemlerini öğrenmenizi sağlar. POST/PUT/DELETE işlemleri simülasyon yapar.
+            <button onclick="showApiInfo()" style="float: right;">API Detayları</button>
+        </div>
+
+        <!-- Filtreleme -->
+        <div class="filter-section">
+            <h3>🔍 Ürün Filtreleme</h3>
+            <select id="categoryFilter">
+                <option value="">Tüm Kategoriler</option>
+            </select>
+            <button onclick="loadProducts()">🔄 Tüm Ürünleri Yükle</button>
+            <button onclick="loadCategories()">📂 Kategorileri Yenile</button>
+        </div>
+        
+        <!-- Yeni ürün formu -->
+        <div id="newProductForm">
+            <h3>➕ Yeni Ürün Ekle</h3>
+            <input type="text" id="newTitle" placeholder="Ürün adını girin..." required>
+            <input type="number" id="newPrice" placeholder="Fiyat (TL)" step="0.01" min="0" required>
+            <textarea id="newDescription" placeholder="Ürün açıklamasını girin..." required></textarea>
+            <input type="url" id="newImage" placeholder="Ürün resim URL'si" required>
+            <select id="newCategory" required>
+                <option value="">Kategori seçin</option>
+                <option value="electronics">Elektronik</option>
+                <option value="jewelery">Mücevher</option>
+                <option value="men's clothing">Erkek Giyim</option>
+                <option value="women's clothing">Kadın Giyim</option>
+            </select>
+            <button onclick="addNewProduct()">🛍️ Ürün Ekle</button>
+        </div>
+        
+        <!-- Mesajlar -->
+        <div id="message"></div>
+        
+        <!-- Ürün listesi -->
+        <div id="products"></div>
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
